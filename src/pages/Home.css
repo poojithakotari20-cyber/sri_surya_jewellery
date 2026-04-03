@@ -1,0 +1,208 @@
+.home-page {
+  background-color: var(--bg);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Mobile Ordering Defaults */
+.home-categories { order: 1; }
+.home-hero { order: 2; }
+.home-products { order: 3; }
+
+.categories-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 1rem 0;
+  background-color: var(--white);
+}
+.categories-scroll::-webkit-scrollbar {
+  display: none; 
+}
+
+.categories-scroll-container {
+  display: flex;
+  gap: 1.5rem;
+  padding: 0 1rem;
+  min-width: max-content;
+  align-items: flex-start;
+}
+
+.cat-scroll-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  width: 70px;
+  text-decoration: none;
+}
+
+.cat-scroll-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  border: 1px solid var(--gray-light);
+}
+
+.cat-scroll-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  text-align: center;
+  line-height: 1.1;
+  transition: color 0.2s;
+}
+
+/* GLOBAL ELEGANT HERO */
+.hero {
+  position: relative;
+  min-height: clamp(60vh, 80vh, 90vh);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--white);
+  overflow: hidden;
+  width: 100%;
+}
+
+.hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(60, 40, 30, 0.45); /* elegant dark tint */
+  z-index: 2;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  padding: 0 clamp(1rem, 5vw, 2rem);
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  color: #C9A675;
+  margin-bottom: 0.5rem;
+  letter-spacing: 2px;
+  text-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.hero p {
+  font-size: clamp(0.9rem, 2.5vw, 1.3rem);
+  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+  letter-spacing: clamp(1px, 1vw, 4px);
+  text-transform: uppercase;
+  color: var(--accent);
+  text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.hero-btn {
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  padding: 1rem 2.5rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+.hero-btn:hover {
+  background-color: transparent;
+  color: var(--white);
+  border-color: var(--white);
+}
+
+.featured-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.featured-header h2 {
+  font-family: var(--font-body);
+  font-weight: 800;
+  font-size: 1.1rem;
+  margin: 0;
+  color: var(--text-primary);
+}
+
+.view-all-link {
+  color: #ff3f6c;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+/* DESKTOP RESTORES & ELEGANCE */
+@media (min-width: 769px) {
+  .home-hero { margin-bottom: 0; order: 1; }
+  .home-categories { 
+    order: 2; 
+    margin-top: 3rem; 
+    background-color: transparent; 
+  }
+  .home-products { 
+    order: 3; 
+    margin-top: 3rem; 
+  }
+
+  .categories-scroll-container {
+    justify-content: center;
+    border-bottom: 1px solid #f1f1f1;
+    padding-bottom: 2rem;
+  }
+  .categories-scroll {
+    overflow-x: visible;
+  }
+  
+  .cat-scroll-item {
+    width: 140px;
+    gap: 1.2rem;
+  }
+  .cat-scroll-item:hover .cat-scroll-img {
+    transform: scale(1.05);
+    box-shadow: var(--shadow-md);
+  }
+  .cat-scroll-item:hover .cat-scroll-label {
+    color: var(--secondary);
+  }
+  .cat-scroll-img {
+    width: 120px;
+    height: 120px;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .cat-scroll-label {
+    font-size: 1.2rem;
+    font-family: var(--font-heading);
+    letter-spacing: 0.5px;
+  }
+  
+  .featured-header h2 {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+  }
+  .view-all-link {
+    font-size: 1rem;
+  }
+}

@@ -1,0 +1,51 @@
+.preloader-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeOut 0.5s ease 1.2s forwards;
+}
+
+.preloader-content {
+  text-align: center;
+  animation: zoomInOut 1.5s infinite ease-in-out alternate;
+}
+
+.preloader-brand {
+  font-family: var(--font-heading);
+  color: var(--primary);
+  font-size: 3rem;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+.preloader-subtitle {
+  font-family: var(--font-body);
+  color: var(--secondary);
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  margin-top: 0.5rem;
+}
+
+@keyframes zoomInOut {
+  0% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+    pointer-events: none;
+  }
+}

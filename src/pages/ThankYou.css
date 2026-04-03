@@ -1,0 +1,94 @@
+.thank-you-page {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 70vh;
+  padding: 2rem;
+  background-color: var(--white);
+}
+
+.thank-you-container {
+  max-width: 600px;
+  width: 100%;
+}
+
+.thank-you-success-icon {
+  font-size: 5rem;
+  color: #4caf50;
+  margin-bottom: 1.5rem;
+  animation: scaleUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.thank-you-title {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.thank-you-message {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.order-id-box {
+  background-color: var(--gray-light);
+  border: 1px dashed var(--secondary);
+  padding: 1rem 1.5rem;
+  border-radius: var(--radius-sm);
+  display: inline-block;
+  margin-bottom: 2.5rem;
+}
+
+.order-id-label {
+  display: block;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  margin-bottom: 0.3rem;
+}
+
+.order-id-value {
+  font-size: 1.1rem;
+  font-family: monospace;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.thank-you-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.thank-you-actions button {
+  padding: 1rem 2rem;
+  font-weight: 600;
+  min-width: 200px;
+}
+
+@keyframes scaleUp {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@media (max-width: 600px) {
+  .thank-you-title {
+    font-size: 2rem;
+  }
+  
+  .thank-you-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .thank-you-actions button {
+    width: 100%;
+  }
+}
